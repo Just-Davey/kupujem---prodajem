@@ -40,9 +40,7 @@
     </button>
 </form>
 
-{{-- OBRISATI KORISNIKA --}}
 <div class="mt-8 border-t pt-6">
-    <h2 class="text-xl font-semibold mb-3 text-red-600">Opasna zona</h2>
 
     <form action="{{ route('admin.users.destroy', $user->id) }}" 
           method="POST"

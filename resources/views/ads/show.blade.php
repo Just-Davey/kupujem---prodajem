@@ -44,6 +44,20 @@
         <p>Lokacija: <strong>{{ $ad->location }}</strong></p>
         <p>Kontakt: <strong>{{ $ad->phone }}</strong></p>
         <p class="mt-4 text-gray-700">{{ $ad->description }}</p>
+        {{-- EDIT LINK ZA AUTORA ILI ADMINA --}}
+        @auth
+            @if(auth()->user()->role === 'admin')
+                <a href="{{ route('admin.ads.edit', $ad->id) }}"
+                class="inline-block px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded">
+                    ✏️ Izmeni (admin)
+                </a>
+            @elseif(auth()->id() === $ad->user_id)
+                <a href="{{ route('ads.edit', $ad->id) }}"
+                class="inline-block px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded">
+                    ✏️ Izmeni oglas
+                </a>
+            @endif
+        @endauth
     </div>
 
 </div>
@@ -58,8 +72,6 @@
             @foreach($similarAds as $sim)
                 <a href="{{ route('ads.show', $sim->id) }}"
                    class="block bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
-
-                    {{-- Slika --}}
                     @if($sim->images->count())
                         <img src="{{ asset('storage/' . $sim->images->first()->path) }}"
                              class="w-full h-40 object-cover">

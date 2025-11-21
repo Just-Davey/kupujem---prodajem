@@ -1,52 +1,71 @@
-<x-guest-layout>
+@extends('layouts.main')
+
+@section('content')
+
+<div class="max-w-md mx-auto bg-white shadow p-6 rounded mt-10">
+
+    <h1 class="text-2xl font-bold mb-6 text-center">Registracija</h1>
+
+    @if ($errors->any())
+        <div class="mb-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded">
+            <ul class="list-disc list-inside">
+                @foreach ($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+        {{-- Ime --}}
+        <div class="mb-4">
+            <label class="block font-semibold mb-1">Ime</label>
+            <input type="text" name="name"
+                   class="w-full border rounded px-3 py-2"
+                   value="{{ old('name') }}" required>
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        {{-- Email --}}
+        <div class="mb-4">
+            <label class="block font-semibold mb-1">Email</label>
+            <input type="email" name="email"
+                   class="w-full border rounded px-3 py-2"
+                   value="{{ old('email') }}" required>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        {{-- Password --}}
+        <div class="mb-4">
+            <label class="block font-semibold mb-1">Lozinka</label>
+            <input type="password" name="password"
+                   class="w-full border rounded px-3 py-2"
+                   required>
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        {{-- Confirm --}}
+        <div class="mb-6">
+            <label class="block font-semibold mb-1">Ponovi lozinku</label>
+            <input type="password" name="password_confirmation"
+                   class="w-full border rounded px-3 py-2"
+                   required>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+        {{-- Submit --}}
+        <button class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">
+            Registruj se
+        </button>
+
+        {{-- Login link --}}
+        <p class="text-center text-sm text-gray-600 mt-4">
+            Već imaš nalog?
+            <a href="{{ route('login') }}" class="text-blue-600 hover:underline">
+                Prijavi se
             </a>
+        </p>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
     </form>
-</x-guest-layout>
+
+</div>
+
+@endsection

@@ -6,10 +6,8 @@
 
 <div class="bg-white shadow rounded p-6">
 
-    {{-- Naslov --}}
     <h2 class="text-2xl font-semibold mb-4">{{ $ad->title }}</h2>
 
-    {{-- GALERIJA SLIKA --}}
     @if($ad->images->count())
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
 
@@ -23,7 +21,6 @@
         </div>
     @endif
 
-    {{-- INFO O OGLASU --}}
     <div class="space-y-2 mb-6">
         <p><strong>Cena:</strong> {{ number_format($ad->price, 2) }} RSD</p>
         <p><strong>Stanje:</strong> {{ ucfirst($ad->condition) }}</p>
@@ -33,7 +30,6 @@
         <p class="text-gray-700">{{ $ad->description }}</p>
     </div>
 
-    {{-- USER INFO --}}
     <div class="mt-6">
         <h3 class="text-xl font-semibold mb-2">Postavio korisnik:</h3>
 
@@ -47,7 +43,6 @@
         </div>
     </div>
 
-    {{-- AKCIJE --}}
     <div class="mt-8 flex gap-4">
 
         <a href="{{ route('admin.ads.edit', $ad->id) }}"

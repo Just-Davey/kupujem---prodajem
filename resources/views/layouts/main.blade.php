@@ -110,7 +110,6 @@
 
         @if(View::hasSection('rightbar'))
 
-            {{-- 3 kolone --}}
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
 
                 {{-- LEVI SIDEBAR --}}
@@ -132,7 +131,7 @@
 
         @else
 
-            {{-- Bez rightbara – full width content --}}
+            {{-- Bez rightbara --}}
             <div class="flex gap-6">
 
                 {{-- Sidebar --}}
@@ -148,6 +147,8 @@
         @endif
 
     </main>
+
+
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 

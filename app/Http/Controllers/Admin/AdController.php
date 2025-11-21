@@ -9,24 +9,21 @@ use Illuminate\Http\Request;
 
 class AdController extends Controller
 {
-    // INDEX (lista svih oglasa)
     public function index()
     {
-        $ads = Ad::with('user', 'category') // da vidimo ime korisnika + kategoriju
+        $ads = Ad::with('user', 'category')
                  ->orderBy('id')
                  ->paginate(10);
 
         return view('admin.ads.index', compact('ads'));
     }
 
-    // EDIT
     public function edit(Ad $ad)
     {
-        $categories = Category::all(); // za dropdown u formi
+        $categories = Category::all();
         return view('admin.ads.edit', compact('ad', 'categories'));
     }
 
-    // UPDATE
     public function update(Request $request, Ad $ad)
     {
         $validated = $request->validate([
@@ -40,6 +37,18 @@ class AdController extends Controller
         ]);
 
         $ad->update($validated);
+
+        if ($request->hasFile('images')) {
+
+            $request->validate([
+                'images.*' => 'image|mimes:jpg,jpeg,png|max:4096'
+            ]);
+
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('ads', 'public');
+                $ad->images()->create(['path' => $path]);
+            }
+        }
 
         return redirect()->route('admin.ads.index')
             ->with('success', 'Oglas uspešno izmenjen!');
@@ -56,7 +65,7 @@ class AdController extends Controller
     //SHOW
     public function show(Ad $ad)
     {
-        $ad->load('images', 'user'); // eager loading
+        $ad->load('images', 'user'); 
 
         return view('admin.ads.show', compact('ad'));
     }
@@ -64,7 +73,7 @@ class AdController extends Controller
     public function create()
 {
     $categories = \App\Models\Category::all();
-    $users = \App\Models\User::all(); // admin bira za kog korisnika dodaje oglas
+    $users = \App\Models\User::all(); 
 
     return view('admin.ads.create', compact('categories', 'users'));
 }
@@ -79,14 +88,14 @@ public function store(Request $request)
         'location' => 'required',
         'phone' => 'required',
         'category_id' => 'nullable|exists:categories,id',
-        'user_id' => 'required|exists:users,id',   // admin bira korisnika
+        'user_id' => 'required|exists:users,id', 
         'images.*' => 'image|max:4096',
     ]);
 
-    // Kreiranje oglasa
+
     $ad = \App\Models\Ad::create($validated);
 
-    // Upload slika
+
     if ($request->hasFile('images')) {
         foreach ($request->file('images') as $img) {
             $path = $img->store('ads', 'public');

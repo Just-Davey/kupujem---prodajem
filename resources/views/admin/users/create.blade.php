@@ -3,7 +3,6 @@
 @section('content')
 <h1 class="text-3xl font-bold mb-6">Dodaj korisnika</h1>
 
-{{-- Prikaz validacionih grešaka --}}
 @if ($errors->any())
     <div class="mb-4 bg-red-100 text-red-700 p-3 rounded">
         <ul class="list-disc ml-4">

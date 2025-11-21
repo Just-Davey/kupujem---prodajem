@@ -24,19 +24,16 @@
 
             <td class="border px-3 py-2 text-center space-x-4">
 
-                {{-- PREVIEW --}}
                 <a href="{{ route('admin.users.show', $user->id) }}"
                     class="text-blue-600 hover:underline">
                     Pregled
                 </a>
 
-                {{-- EDIT --}}
                 <a href="{{ route('admin.users.edit', $user->id) }}"
                     class="text-green-600 hover:underline">
                     Izmeni
                 </a>
 
-                {{-- DELETE --}}
                 <form class="inline-block"
                       method="POST"
                       action="{{ route('admin.users.destroy', $user->id) }}"
@@ -55,7 +52,6 @@
     </tbody>
 </table>
 
-{{-- DODAJ NOVOG KORISNIKA --}}
 <div class="mt-6">
     <a href="{{ route('admin.users.create') }}"
        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">

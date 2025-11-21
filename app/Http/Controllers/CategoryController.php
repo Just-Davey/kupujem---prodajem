@@ -12,7 +12,6 @@ class CategoryController extends Controller
 {
     $categoryIds = $this->getAllCategoryIds($category);
 
-    // FILTRI
     $sort = $request->input('sort');
     $condition = $request->input('condition');
     $minPrice = $request->input('min_price');
@@ -20,7 +19,6 @@ class CategoryController extends Controller
     $onlyParent = $request->boolean('only_parent');
 
     if ($onlyParent) {
-        // Samo ova kategorija
         $categoryIds = [$category->id];
     }
 
@@ -35,7 +33,6 @@ class CategoryController extends Controller
         $adsQuery->where('price', '<=', $maxPrice);
     }
 
-    // STANJE
     if ($condition && $condition !== 'all') {
         $adsQuery->where('condition', $condition);
     }
@@ -62,11 +59,10 @@ class CategoryController extends Controller
             $adsQuery->orderBy('title', 'desc');
             break;
 
-        default: // newest
+        default: 
             $adsQuery->orderBy('created_at', 'desc');
     }
 
-    // PAGINACIJA
     $ads = $adsQuery->paginate(12)->withQueryString();
 
     return view('categories.show', [
@@ -99,7 +95,6 @@ class CategoryController extends Controller
             return redirect()->back()->with('error', 'Unesite tekst za pretragu.');
         }
 
-        // Uzimamo sve child kategorije (rekurzivno)
         $categoryIds = $this->getAllCategoryIds($category);
 
         $ads = Ad::whereIn('category_id', $categoryIds)

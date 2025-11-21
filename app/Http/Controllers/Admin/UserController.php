@@ -11,7 +11,6 @@ class UserController extends Controller
 {
     public function index()
     {
-        // Paginacija ne sme da bude collection, nego query:
         $users = User::orderBy('id')->paginate(10);
 
         return view('admin.users.index', compact('users'));
@@ -45,7 +44,6 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
-        // obriši i sve njegove oglase (opciono)
         $user->ads()->delete();
 
         $user->delete();
@@ -68,7 +66,6 @@ class UserController extends Controller
             'role'       => 'required|in:admin,customer',
         ]);
 
-        // Kreiranje korisnika
         User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],

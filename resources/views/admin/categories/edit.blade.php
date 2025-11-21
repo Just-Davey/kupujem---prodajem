@@ -7,19 +7,17 @@
     @csrf
     @method('PUT')
 
-    {{-- ID (readonly) --}}
     <div class="mb-4">
         <label class="block font-semibold">ID kategorije</label>
         <input type="text" name="id" value="{{ $category->id }}" class="w-full border p-2 rounded bg-gray-100" readonly>
     </div>
 
-    {{-- Name --}}
     <div class="mb-4">
         <label class="block font-semibold">Naziv kategorije</label>
         <input type="text" name="name" value="{{ $category->name }}" class="w-full border p-2 rounded">
     </div>
 
-    {{-- Parent ID --}}
+
     <div class="mb-4">
         <label class="block font-semibold">Parent ID</label>
         <input type="text" name="parent_id" value="{{ $category->parent_id }}" class="w-full border p-2 rounded">
@@ -31,7 +29,6 @@
     </button>
 </form>
 
-{{-- DELETE --}}
 <form action="{{ route('admin.categories.destroy', $category->id) }}" 
       method="POST" 
       class="mt-4"

@@ -24,19 +24,16 @@
                 <td class="border px-3 py-2">{{ $ad->category->name ?? '—' }}</td>
 
                 <td class="border px-3 py-2 text-center space-x-3">
-                    {{-- SHOW --}}
                     <a href="{{ route('admin.ads.show', $ad->id) }}"
                         class="text-blue-600 hover:underline">
                         Pregled
                     </a>
 
-                    {{-- EDIT --}}
                     <a href="{{ route('admin.ads.edit', $ad->id) }}"
                         class="text-green-600 hover:underline">
                         Izmeni
                     </a>
 
-                    {{-- DELETE --}}
                     <form 
                         action="{{ route('admin.ads.destroy', $ad->id) }}" 
                         method="POST" 

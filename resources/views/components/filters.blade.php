@@ -2,7 +2,6 @@
 
     <h3 class="font-bold text-xl mb-4">Filtriranje</h3>
 
-    {{-- FORM --}} 
     <form action="{{ url()->current() }}" method="GET" class="space-y-5">
 
         {{-- SORTIRANJE --}}
@@ -60,13 +59,11 @@
         {{-- DUGMAD --}}
         <div class="pt-4 flex flex-col gap-2">
 
-            {{-- PRIMENI --}}
             <button type="submit"
                 class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                 Primeni filtere
             </button>
 
-            {{-- RESET --}}
             <a href="{{ url()->current() }}"
                 class="w-full block text-center bg-gray-300 text-gray-900 px-4 py-2 rounded hover:bg-gray-400">
                 Resetuj filtere

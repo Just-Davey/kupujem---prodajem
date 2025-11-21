@@ -24,19 +24,16 @@
                <td class="border px-3 py-2 text-center">
                 <div class="flex justify-center items-center gap-4">
 
-                    {{-- PREVIEW --}}
                     <a href="{{ route('category.show', $category->id) }}"
                     class="text-blue-600 hover:underline">
                         Pregled
                     </a>
 
-                    {{-- EDIT --}}
                     <a href="{{ route('admin.categories.edit', $category->id) }}"
                     class="text-green-600 hover:underline">
                         Izmeni
                     </a>
 
-                    {{-- DELETE --}}
                     <form action="{{ route('admin.categories.destroy', $category->id) }}"
                         method="POST"
                         onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovu kategoriju?');">

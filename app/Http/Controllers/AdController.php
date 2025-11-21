@@ -15,7 +15,7 @@ class AdController extends Controller
 {
     public function create()
     {
-        $categories = Category::all(); // privremeno, kasnije hijerarhija
+        $categories = Category::all(); 
         return view('ads.create', compact('categories'));
     }
 
@@ -29,22 +29,19 @@ class AdController extends Controller
         'location' => 'required',
         'phone' => 'required',
         'category_id' => 'nullable|exists:categories,id',
-        'images.*' => 'image|mimes:jpg,jpeg,png|max:2048', // validacija slika
+        'images.*' => 'image|mimes:jpg,jpeg,png|max:2048', 
     ]);
 
     $validated['user_id'] = Auth::id();
 
-    // 1) Kreiramo oglas
     $ad = Ad::create($validated);
 
-    // 2) Ako su slike uploadovane
     if ($request->hasFile('images')) {
         foreach ($request->file('images') as $image) {
 
-            // Sačuva sliku u storage/app/public/ads
             $path = $image->store('ads', 'public');
 
-            // Kreiramo rekord u ad_images
+
             AdImage::create([
                 'ad_id' => $ad->id,
                 'path'  => $path,
@@ -80,7 +77,6 @@ public function edit(Ad $ad)
 
 public function update(Request $request, Ad $ad)
 {
-
     $this->authorizeAction($ad);
 
     $validated = $request->validate([
@@ -95,7 +91,49 @@ public function update(Request $request, Ad $ad)
 
     $ad->update($validated);
 
-    return redirect()->route('profile.show')->with('success', 'Oglas je uspešno izmenjen!');
+    if ($request->hasFile('images')) {
+
+        $request->validate([
+            'images.*' => 'image|mimes:jpg,jpeg,png|max:4096'
+        ]);
+
+        foreach ($request->file('images') as $image) {
+
+            if ($image && $image->isValid()) {
+
+                $path = $image->store('ads', 'public');
+
+                AdImage::create([
+                    'ad_id' => $ad->id,
+                    'path'  => $path,
+                ]);
+            }
+        }
+    }
+
+    return redirect()
+        ->route('profile.show')
+        ->with('success', 'Oglas je uspešno izmenjen!');
+}
+
+public function uploadImages(Request $request, Ad $ad)
+{
+    $this->authorizeAction($ad);
+
+    $request->validate([
+        'images.*' => 'required|image|mimes:jpg,jpeg,png|max:2048'
+    ]);
+
+    foreach ($request->file('images') as $image) {
+        $path = $image->store('ads', 'public');
+
+        AdImage::create([
+            'ad_id' => $ad->id,
+            'path' => $path,
+        ]);
+    }
+
+    return back()->with('success', 'Slike uspešno dodate!');
 }
 
 public function destroy(Ad $ad)
@@ -124,7 +162,6 @@ private function authorizeAction(Ad $ad)
 
         public function index(Request $request)
         {
-            // Uzimamo sve filtre iz URL-a
             $sort = $request->input('sort');
             $condition = $request->input('condition');
             $minPrice = $request->input('min_price');
@@ -149,9 +186,6 @@ private function authorizeAction(Ad $ad)
                 $adsQuery->where('condition', $condition);
             }
 
-            // -------------------------------
-            // SORTIRANJE
-            // -------------------------------
             switch ($sort) {
                 case 'oldest':
                     $adsQuery->orderBy('created_at', 'asc');
@@ -234,5 +268,21 @@ private function authorizeAction(Ad $ad)
         ->paginate(12);
 
     return view('ads.search-results', compact('ads', 'q', 'sidebarCategories'));
+}
+
+public function deleteImage(AdImage $image)
+{
+    // provera autorizacije
+    if (auth()->id() !== $image->ad->user_id && auth()->user()->role !== 'admin') {
+        abort(403);
+    }
+
+    // obriši fajl iz storage-a
+    Storage::disk('public')->delete($image->path);
+
+    // obriši iz baze
+    $image->delete();
+
+    return back()->with('success', 'Slika je obrisana.');
 }
 }

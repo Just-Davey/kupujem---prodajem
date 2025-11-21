@@ -22,11 +22,9 @@
         @foreach($ads as $ad)
             <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg hover:-translate-y-1 transition relative">
 
-                {{-- Klikabilan overlay link --}}
                 <a href="{{ route('ads.show', $ad->id) }}"
                 class="absolute inset-0 z-10 block"></a>
 
-                {{-- Slika --}}
                 @if($ad->images->count())
                     <img src="{{ asset('storage/' . $ad->images->first()->path) }}"
                         class="w-full h-48 object-cover">

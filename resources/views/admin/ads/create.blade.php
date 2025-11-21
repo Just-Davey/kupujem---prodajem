@@ -10,25 +10,21 @@
       class="bg-white p-6 shadow rounded w-full max-w-xl">
     @csrf
 
-    {{-- Naslov --}}
     <div class="mb-4">
         <label class="font-semibold">Naslov</label>
         <input type="text" name="title" class="w-full border p-2 rounded" required>
     </div>
 
-    {{-- Opis --}}
     <div class="mb-4">
         <label class="font-semibold">Opis</label>
         <textarea name="description" class="w-full border p-2 rounded" required></textarea>
     </div>
 
-    {{-- Cena --}}
     <div class="mb-4">
         <label class="font-semibold">Cena (RSD)</label>
         <input type="number" name="price" step="0.01" class="w-full border p-2 rounded" required>
     </div>
 
-    {{-- Stanje --}}
     <div class="mb-4">
         <label class="font-semibold">Stanje</label>
         <select name="condition" class="w-full border p-2 rounded" required>
@@ -37,19 +33,16 @@
         </select>
     </div>
 
-    {{-- Lokacija --}}
     <div class="mb-4">
         <label class="font-semibold">Lokacija</label>
         <input type="text" name="location" class="w-full border p-2 rounded" required>
     </div>
 
-    {{-- Telefon --}}
     <div class="mb-4">
         <label class="font-semibold">Telefon</label>
         <input type="text" name="phone" class="w-full border p-2 rounded" required>
     </div>
 
-    {{-- Kategorija --}}
     <div class="mb-4">
         <label class="font-semibold">Kategorija</label>
         <select name="category_id" class="w-full border p-2 rounded">
@@ -60,7 +53,6 @@
         </select>
     </div>
 
-    {{-- Korisnik (admin bira vlasnika oglasa) --}}
     <div class="mb-4">
         <label class="font-semibold">Korisnik</label>
         <select name="user_id" class="w-full border p-2 rounded" required>
@@ -72,7 +64,6 @@
         </select>
     </div>
 
-    {{-- Slike --}}
     <div class="mb-4">
         <label class="font-semibold">Slike (može više)</label>
         <input type="file" name="images[]" multiple class="w-full border p-2 rounded">

@@ -11,11 +11,10 @@ class Ad extends Model
         'description',
         'price',
         'condition',
-        'image',
-        'phone',
         'location',
-        'user_id',
+        'phone',
         'category_id',
+        'user_id'
     ];
 
     // Oglas pripada korisniku
